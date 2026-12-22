@@ -28,12 +28,25 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Render Deployment Instructions
+## Render.com Deployment Instructions
 
-1. Push `app.py`, `requirements.txt`, and `README.md` to a GitHub/GitLab repository.
-2. Create a new **Web Service** on [Render](https://render.com) connected to your repository.
-3. Configure the service:
-   - **Environment**: `Python 3`
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
-4. Deploy—no environment variables, databases, or Docker configuration needed.
+1. Ensure your GitHub repository (`https://github.com/hemanth018-cell/INDUSTRIAL-SPC-TYRE-ML`) contains `app.py`, `requirements.txt`, and `README.md`.
+2. Log in to [Render](https://render.com) and click **New +** -> **Web Service**.
+3. Connect your GitHub account and select the **`INDUSTRIAL-SPC-TYRE-ML`** repository.
+4. Configure the Web Service settings:
+   - **Name**: `mrf-tyre-spc-monitor` (or any name)
+   - **Region**: Choose nearest region (e.g., Singapore / Oregon)
+   - **Branch**: `main`
+   - **Runtime**: `Python 3`
+   - **Build Command**:
+     ```bash
+     pip install -r requirements.txt
+     ```
+   - **Start Command**:
+     ```bash
+     streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+     ```
+   - **Instance Type**: `Free` (uses <150 MB RAM; fits comfortably within Render's 512 MB free tier).
+5. Click **Create Web Service**. Render will install the dependencies, train the 6,000-cycle `RandomForestClassifier` in memory on boot, and expose your live dashboard at `https://<your-service-name>.onrender.com`.
+
+> **Note:** No environment variables, external databases, `.pkl` model files, or Dockerfiles are required.
