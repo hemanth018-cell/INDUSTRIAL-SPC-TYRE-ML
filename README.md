@@ -1,5 +1,7 @@
 # MRF Tyres — Real-Time Vulcanization & SPC Quality Monitoring
 
+**Live App:** https://industrial-spc-tyre-ml.onrender.com/
+
 A lightweight, production-ready Data Science web application for **Real-Time Tyre Vulcanization Monitoring** and **Statistical Process Control (SPC)** tailored for MRF Tyres production quality assurance.
 
 ## Architecture Overview
@@ -34,7 +36,7 @@ streamlit run app.py
 2. Log in to [Render](https://render.com) and click **New +** -> **Web Service**.
 3. Connect your GitHub account and select the **`INDUSTRIAL-SPC-TYRE-ML`** repository.
 4. Configure the Web Service settings:
-   - **Name**: `mrf-tyre-spc-monitor` (or any name)
+   - **Name**: `industrial-spc-tyre-ml`
    - **Region**: Choose nearest region (e.g., Singapore / Oregon)
    - **Branch**: `main`
    - **Runtime**: `Python 3`
@@ -47,6 +49,6 @@ streamlit run app.py
      streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
      ```
    - **Instance Type**: `Free` (uses <150 MB RAM; fits comfortably within Render's 512 MB free tier).
-5. Click **Create Web Service**. Render will install the dependencies, train the 6,000-cycle `RandomForestClassifier` in memory on boot, and expose your live dashboard at `https://<your-service-name>.onrender.com`.
+5. Click **Create Web Service**. Render will install the dependencies, train the 6,000-cycle `RandomForestClassifier` in memory on boot, and expose your live dashboard at **https://industrial-spc-tyre-ml.onrender.com/**.
 
 > **Note:** No environment variables, external databases, `.pkl` model files, or Dockerfiles are required.
